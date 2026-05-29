@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jugheads The Unrestaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#070b16;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND EFFECTS */
+
+body::before{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:#ff4d00;
+top:-250px;
+left:-250px;
+filter:blur(180px);
+opacity:0.15;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:#00d0ff;
+bottom:-250px;
+right:-250px;
+filter:blur(180px);
+opacity:0.12;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.65);
+backdrop-filter:blur(12px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-family:'Bangers',cursive;
+font-size:2.7rem;
+letter-spacing:3px;
+color:#ffdd00;
+}
+
+.logo span{
+color:#00d0ff;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ffdd00;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+padding:160px 8% 100px;
+display:grid;
+grid-template-columns:1.1fr 1fr;
+gap:70px;
+align-items:center;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:
+linear-gradient(135deg,rgba(0,208,255,0.08),rgba(255,77,0,0.12));
+top:0;
+left:0;
+}
+
+.hero-text{
+position:relative;
+z-index:2;
+}
+
+.hero-text h5{
+letter-spacing:6px;
+color:#00d0ff;
+margin-bottom:20px;
+font-weight:700;
+}
+
+.hero-text h1{
+font-family:'Bangers',cursive;
+font-size:7rem;
+line-height:0.9;
+margin-bottom:25px;
+letter-spacing:4px;
+color:#ffdd00;
+text-shadow:0 0 20px rgba(255,221,0,0.6);
+}
+
+.hero-text h1 span{
+color:#00d0ff;
+}
+
+.hero-text p{
+font-size:1.08rem;
+line-height:2;
+max-width:650px;
+margin-bottom:45px;
+color:#f1f1f1;
+}
+
+.hero-btns{
+display:flex;
+gap:20px;
+}
+
+.btn{
+padding:18px 42px;
+border-radius:50px;
+text-decoration:none;
+font-weight:700;
+transition:0.4s;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,#ff4d00,#ffdd00);
+color:black;
+box-shadow:0 15px 35px rgba(255,77,0,0.35);
+}
+
+.btn-secondary{
+background:rgba(255,255,255,0.12);
+border:1px solid rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+/* HERO IMAGES */
+
+.hero-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+position:relative;
+z-index:2;
+}
+
+.hero-card{
+overflow:hidden;
+border-radius:30px;
+height:260px;
+border:2px solid rgba(255,255,255,0.08);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+}
+
+.hero-card.large{
+height:540px;
+grid-row:span 2;
+}
+
+.hero-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.7s;
+}
+
+.hero-card:hover img{
+transform:scale(1.08);
+}
+
+/* SECTION */
+
+section{
+padding:120px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:80px;
+}
+
+.section-title h2{
+font-size:5rem;
+font-family:'Bangers',cursive;
+letter-spacing:3px;
+color:#ffdd00;
+text-shadow:0 0 15px rgba(255,221,0,0.5);
+}
+
+.section-title span{
+color:#00d0ff;
+}
+
+/* UNIQUE MENU */
+
+.menu-grid{
+display:flex;
+flex-direction:column;
+gap:60px;
+}
+
+.menu-card{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(14px);
+border-radius:40px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 25px 60px rgba(0,0,0,0.25);
+position:relative;
+}
+
+.menu-card:nth-child(even){
+direction:rtl;
+}
+
+.menu-card:nth-child(even) .menu-content{
+direction:ltr;
+}
+
+.menu-card::before{
+content:'';
+position:absolute;
+width:180px;
+height:180px;
+background:#00d0ff;
+border-radius:50%;
+top:-60px;
+right:-60px;
+opacity:0.15;
+}
+
+.menu-card::after{
+content:'';
+position:absolute;
+width:120px;
+height:120px;
+background:#ff4d00;
+border-radius:50%;
+bottom:-40px;
+left:-40px;
+opacity:0.15;
+}
+
+.menu-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+min-height:420px;
+}
+
+.menu-content{
+padding:60px;
+position:relative;
+z-index:2;
+}
+
+.menu-content h3{
+font-size:3rem;
+font-family:'Bangers',cursive;
+letter-spacing:2px;
+margin-bottom:30px;
+color:#ffdd00;
+}
+
+.menu-items{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 18px;
+background:rgba(255,255,255,0.06);
+border-radius:18px;
+transition:0.3s;
+font-size:1rem;
+}
+
+.menu-item:hover{
+transform:translateX(8px);
+background:rgba(255,255,255,0.12);
+}
+
+.price{
+background:#00d0ff;
+color:black;
+padding:8px 16px;
+border-radius:30px;
+font-weight:700;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(12,1fr);
+grid-auto-rows:220px;
+gap:18px;
+}
+
+.gallery img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:26px;
+transition:0.5s;
+border:2px solid rgba(255,255,255,0.08);
+}
+
+.gallery img:nth-child(1){
+grid-column:span 6;
+grid-row:span 2;
+}
+
+.gallery img:nth-child(2){
+grid-column:span 3;
+}
+
+.gallery img:nth-child(3){
+grid-column:span 3;
+}
+
+.gallery img:nth-child(4){
+grid-column:span 4;
+}
+
+.gallery img:nth-child(5){
+grid-column:span 4;
+}
+
+.gallery img:nth-child(6){
+grid-column:span 4;
+}
+
+.gallery img:nth-child(7){
+grid-column:span 6;
+}
+
+.gallery img:nth-child(8){
+grid-column:span 6;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+/* CONTACT */
+
+.contact{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.contact-box{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+padding:60px;
+border-radius:35px;
+border:1px solid rgba(255,255,255,0.08);
+position:relative;
+overflow:hidden;
+}
+
+.contact-box::before{
+content:'';
+position:absolute;
+width:220px;
+height:220px;
+background:#00d0ff;
+border-radius:50%;
+top:-80px;
+right:-80px;
+opacity:0.12;
+}
+
+.contact-box::after{
+content:'';
+position:absolute;
+width:140px;
+height:140px;
+background:#ff4d00;
+border-radius:50%;
+bottom:-50px;
+left:-50px;
+opacity:0.12;
+}
+
+.contact-box h2{
+font-size:4rem;
+font-family:'Bangers',cursive;
+letter-spacing:3px;
+margin-bottom:25px;
+color:#ffdd00;
+position:relative;
+z-index:2;
+}
+
+.contact-box span{
+color:#00d0ff;
+}
+
+.contact-box p{
+line-height:2;
+margin-bottom:24px;
+position:relative;
+z-index:2;
+}
+
+.call-btn{
+display:inline-block;
+padding:18px 42px;
+background:linear-gradient(135deg,#ff4d00,#ffdd00);
+color:black;
+text-decoration:none;
+border-radius:50px;
+font-weight:700;
+position:relative;
+z-index:2;
+}
+
+iframe{
+width:100%;
+height:540px;
+border:none;
+border-radius:35px;
+}
+
+/* FOOTER */
+
+footer{
+padding:35px;
+text-align:center;
+background:black;
+color:white;
+margin-top:40px;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.hero,
+.contact{
+grid-template-columns:1fr;
+}
+
+.hero{
+text-align:center;
+}
+
+.hero-text h1{
+font-size:4.5rem;
+}
+
+.hero-btns{
+justify-content:center;
+}
+
+.hero-grid{
+grid-template-columns:1fr;
+}
+
+.hero-card.large{
+height:320px;
+grid-row:auto;
+}
+
+.menu-card{
+grid-template-columns:1fr;
+}
+
+.menu-card:nth-child(even){
+direction:ltr;
+}
+
+.gallery{
+display:flex;
+flex-direction:column;
+}
+
+.gallery img{
+height:320px;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+.menu-content{
+padding:35px;
+}
+
+.menu-content h3{
+font-size:2.4rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+JUGHEADS <span>UNRESTAURANT</span>
+</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+<div class="hero-text">
+
+<h5>NEON NIGHTLIFE EXPERIENCE</h5>
+
+<h1>
+JUGHEADS <span>THE UNRESTAURANT</span>
+</h1>
+
+<p>
+Experience burgers, pizzas, cocktails, sizzling platters,
+loaded appetizers and premium nightlife vibes
+inside Navi Mumbai’s ultimate lounge destination.
+</p>
+
+<div class="hero-btns">
+
+<a href="#menu" class="btn btn-primary">
+EXPLORE MENU
+</a>
+
+<a href="#contact" class="btn btn-secondary">
+BOOK TABLE
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-grid">
+
+<div class="hero-card large">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=80">
+</div>
+
+<div class="hero-card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=80">
+</div>
+
+<div class="hero-card">
+<img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=80">
+</div>
+
+</div>
+
+</header>
+
+<!-- MENU -->
+
+<section id="menu">
+
+<div class="section-title">
+<h2>OUR <span>MENU</span></h2>
+</div>
+
+<div class="menu-grid">
+
+<!-- BURGERS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=80">
+
+<div class="menu-content">
+
+<h3>BURGERS</h3>
+
+<div class="menu-items">
+
+<div class="menu-item"><span>Classic Chicken Burger</span><span class="price">₹325</span></div>
+<div class="menu-item"><span>Cheese Blast Burger</span><span class="price">₹345</span></div>
+<div class="menu-item"><span>Loaded Beef Burger</span><span class="price">₹395</span></div>
+<div class="menu-item"><span>Veg Crunch Burger</span><span class="price">₹285</span></div>
+<div class="menu-item"><span>Double Patty Burger</span><span class="price">₹445</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PIZZA -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=80">
+
+<div class="menu-content">
+
+<h3>PIZZA</h3>
+
+<div class="menu-items">
+
+<div class="menu-item"><span>Pepperoni Pizza</span><span class="price">₹495</span></div>
+<div class="menu-item"><span>Chicken BBQ Pizza</span><span class="price">₹545</span></div>
+<div class="menu-item"><span>Farmhouse Pizza</span><span class="price">₹425</span></div>
+<div class="menu-item"><span>Cheese Burst Pizza</span><span class="price">₹575</span></div>
+<div class="menu-item"><span>Paneer Tikka Pizza</span><span class="price">₹465</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- APPETIZERS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=1400&q=80">
+
+<div class="menu-content">
+
+<h3>APPETIZERS</h3>
+
+<div class="menu-items">
+
+<div class="menu-item"><span>Chicken Wings</span><span class="price">₹395</span></div>
+<div class="menu-item"><span>Loaded Fries</span><span class="price">₹275</span></div>
+<div class="menu-item"><span>Nachos Supreme</span><span class="price">₹345</span></div>
+<div class="menu-item"><span>Cheese Balls</span><span class="price">₹295</span></div>
+<div class="menu-item"><span>Chicken Popcorn</span><span class="price">₹325</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DRINKS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80">
+
+<div class="menu-content">
+
+<h3>MOCKTAILS & DRINKS</h3>
+
+<div class="menu-items">
+
+<div class="menu-item"><span>Blue Lagoon</span><span class="price">₹245</span></div>
+<div class="menu-item"><span>Virgin Mojito</span><span class="price">₹225</span></div>
+<div class="menu-item"><span>Berry Blast</span><span class="price">₹265</span></div>
+<div class="menu-item"><span>Chocolate Shake</span><span class="price">₹295</span></div>
+<div class="menu-item"><span>Cold Coffee</span><span class="price">₹215</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DESSERTS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1400&q=80">
+
+<div class="menu-content">
+
+<h3>DESSERTS</h3>
+
+<div class="menu-items">
+
+<div class="menu-item"><span>Chocolate Brownie</span><span class="price">₹245</span></div>
+<div class="menu-item"><span>Lava Cake</span><span class="price">₹275</span></div>
+<div class="menu-item"><span>Cheesecake</span><span class="price">₹325</span></div>
+<div class="menu-item"><span>Ice Cream Sundae</span><span class="price">₹225</span></div>
+<div class="menu-item"><span>Waffles</span><span class="price">₹345</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="section-title">
+<h2>FOOD <span>GALLERY</span></h2>
+</div>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=80">
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact">
+
+<div class="contact-box">
+
+<h2>
+VISIT <span>US</span>
+</h2>
+
+<p>
+1, Seawoods Station Rd,<br>
+Sector 40, Nerul,<br>
+Navi Mumbai,<br>
+Maharashtra 400706
+</p>
+
+<p>
+PHONE : 02239686300
+</p>
+
+<p>
+OPEN DAILY : 12 PM – 1 AM
+</p>
+
+<a href="tel:02239686300" class="call-btn">
+CALL NOW
+</a>
+
+</div>
+
+<iframe src="https://www.google.com/maps?q=Jugheads+The+Unrestaurant+Nerul&output=embed"></iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Jugheads The Unrestaurant. All Rights Reserved.
+
+</footer>
+
+</body>
+
+</html>
